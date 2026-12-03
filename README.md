@@ -39,9 +39,9 @@ Daarna rijdt de trechter terug naar zijn startpositie, en kan de volgende pannen
 | **Rail** | Hierover rijdt de trechter heen en weer boven de bakplaat. | 2 stappenmotoren (motor 1 en 2) met een GT2-riem |
 | **Trechter** | Een rvs-beslagdispenser van Ø 13 cm die het beslag doseert. | Stappenmotor (motor 3) die de trechter opent en sluit |
 | **Spatel** | Schuift onder de pannenkoek. | Stappenmotor (motor 4) |
-| **Flipmechanisme** | Draait de pannenkoek om met een draaiende Ø8-stang op kogellagers. | Servo DS3218MG |
+| **Flipmechanisme** | Draait de pannenkoek om met een draaiende Ø8-stang op kogellagers. | Servo (DFRobot SER0066) |
 | **Elektronica** | Een ESP32 stuurt alles aan via vier stappenmotordrivers. | – |
-| **Bakplaat** | Een gewone pannenkoekenmaker van 30 cm. | Eigen verwarming |
+| **Bakplaat** | Een crêpemaker (CosyLife CL-CR3). | Eigen verwarming |
 
 De 3D-bestanden van elk onderdeel vind je in [`Hardware/`](Hardware/).
 
@@ -68,7 +68,7 @@ Daarnaast zetten we met de AAN/UIT-schakelaar alle motordrivers in één keer ui
 ```text
 AutomatischePannenkoekmachine/
 ├── Documentation/
-│   ├── BOM-list/                          Bestellijst (Excel)
+│   ├── BOM-list/                          Aankooplijst (Excel)
 │   └── ESP32_stappenmotor_aansturing.md   Onze eerste motortest met ESP32 + DRV8825
 ├── Elektrisch schema/
 │   ├── Elektrisch Schema.drawio           Bronbestand (draw.io)
@@ -105,7 +105,7 @@ AutomatischePannenkoekmachine/
 
 - **Mean Well UHP-350-24** zet 230 V om naar 24 V voor de stappenmotoren.
 - **Pololu D24V10F5** maakt daar 5 V van voor de ESP32.
-- **XL4015** levert de spanning voor de servo.
+- Een regelbare **XL4015**-step-down, ingesteld op 6 V, voedt de servo.
 
 **Aansturing**
 
@@ -201,38 +201,39 @@ Alle 3D-bestanden staan in [`Hardware/`](Hardware/), verdeeld in een map per dee
 
 1. **Frame:** zet de profielen in elkaar met de hoekverbinders en hoekbeugels uit [`01_Frame`](Hardware/01_Frame/).
 2. **Houders vastzetten:** gebruik M5×8-schroeven met T-moeren. Schuif de T-moeren al in de sleuf voor je het profiel in een houder steekt, achteraf lukt dat niet meer.
-3. **Wielen:** druk een 608-kogellager in elk wiel uit [`02_Rail`](Hardware/02_Rail/) en zet het vast met een M8-bout, een afstandsbusje en een borgmoer.
+3. **Wielen:** druk een 608-kogellager in elk wiel uit [`02_Rail`](Hardware/02_Rail/) en zet het vast met een M8×60-bout en een moer.
 4. **Onderste wiel:** dat zit in een langwerpig gat. Duw het omhoog tot alle wielen goed tegen het profiel zitten en draai het dan vast.
-5. **Riem:** leg de GT2-riem over de pulleys en klem hem vast met de riemklem.
+5. **Riem:** leg de GT2-riem (9 mm breed) over de pulleys en klem hem vast met de riemklem.
 6. **Eindeloopschakelaars:** monteer er twee aan de startkant van de rail en één bij de bovenste stand van de spatel. Sluit ze aan als NC (zie [Veiligheid](#veiligheid)).
 
 ---
 
 ## Benodigdheden
 
-| Onderdeel | Waarvoor |
-|---|---|
-| Aluminium profiel 20×20, B-type, sleuf 6 | Frame |
-| Hoekverbinders 20, B-type, sleuf 6 | Profielen haaks verbinden |
-| 608-2RS-kogellagers | Wielen en draaiende stang |
-| Ø8-stang | As van het flipmechanisme |
-| 4 × NEMA17-stappenmotor | Rail (2), trechter en spatel |
-| 4 × DRV8825-driver | Stappenmotoren aansturen |
-| Servo DS3218MG | Flipmechanisme |
-| GT2-riem en pulleys | Trechter over de rail bewegen |
-| M8-bouten, borgmoeren en afstandsbusjes | Wielen |
-| M5×8-schroeven en T-moeren (sleuf 6) | Houders op het profiel |
-| M3-schroeven | Motoren en riemklemmen |
-| ESP32-WROOM-32 | Besturing |
-| Mean Well UHP-350-24 | 24 V-voeding |
-| Pololu D24V10F5 en XL4015 | 5 V voor de ESP32 en voeding voor de servo |
-| Eindeloopschakelaars | Startpositie en noodstop |
-| AAN/UIT-schakelaar | Machine starten en stoppen |
-| Rvs-beslagdispenser Ø 13 cm | Trechter |
-| Pannenkoekenmaker 30 cm | Bakplaat |
+| Aantal | Onderdeel | Waarvoor |
+|---|---|---|
+| 8 | Aluminium profiel 20×20, 1 m | Frame |
+| 14 | Kogellager 608-2RS (8×22×7 mm) | Wielen en draaiende stang |
+| 1 | Stalen staaf Ø8 mm, 380 mm | As van het flipmechanisme |
+| 4 | NEMA17-stappenmotor (40 mm) + kabel | Rail (2), trechter en spatel |
+| 4 | DRV8825-driver met koelblokje | Stappenmotoren aansturen |
+| 1 | Servo DFRobot SER0066 | Flipmechanisme |
+| 1 | GT2-riem 9 mm, 5 m | Trechter over de rail bewegen |
+| 3 | GT2-pulley 20 tanden (5 mm as) | Op de motoren |
+| 2 | GT2-pulley 20 tanden met lager | Keerpunt van de riem |
+| 1 | GT2-pulley 60 tanden (8 mm as) | Op de draaiende stang |
+| 16 | Bout + moer M8×60 | Wielen |
+| ± 100 | Inbusschroef M5×8 en M5×10 | Houders op het profiel (met geprinte T-moeren) |
+| 1 | ESP32-WROOM-32 | Besturing |
+| 1 | Mean Well UHP-350-24 | 24 V-voeding |
+| 1 | Pololu D24V10F5 | 5 V voor de ESP32 |
+| 1 | XL4015-step-down (regelbaar) | 6 V voor de servo |
+| 3 | Eindeloopschakelaar | Startpositie en noodstop |
+| 1 | AAN/UIT-schakelaar | Machine starten en stoppen |
+| 1 | Rvs-doseertrechter 1 L (Ø 13 cm) | Trechter |
+| 1 | Crêpemaker CosyLife CL-CR3 | Bakplaat |
 
-De volledige lijst met aantallen en prijzen staat in de [bestellijst](Documentation/BOM-list/Bestellijst_pannenkoekmachine.xlsx).
-
+De volledige lijst met winkels, prijzen en links staat in de [aankooplijst](Documentation/BOM-list/aankooplijst.xlsx).
 ---
 
 ## Team

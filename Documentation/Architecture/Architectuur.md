@@ -22,12 +22,12 @@ Een ESP32 stuurt alles aan.
 ```mermaid
 flowchart LR
     NET["230 V"] --> PSU["Voeding 24 V"]
-    PSU --> BUCK["Step-down 5 V"]
+    PSU --> BUCK["D24V10F5<br/>step-down 5 V"]
     BUCK --> ESP["ESP32"]
     PSU --> DRV["4 × DRV8825"]
     ESP --> DRV
     DRV --> MOT["4 stappenmotoren<br/>rail, trechter, spatel"]
-    PSU --> BUCK6["Regelbare step-down 6 V"]
+    PSU --> BUCK6["XL4015<br/>regelbare step-down 6 V"]
     BUCK6 --> SERVO["Servo<br/>flipmechanisme"]
     ESP --> SERVO
     SW["Eindeloopschakelaars<br/>+ AAN/UIT"] --> ESP
