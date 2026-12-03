@@ -17,21 +17,6 @@ Groepsproject **PX3** · Elektronica-ICT · VIVES Hogeschool
 
 ---
 
-## 📑 Inhoud
-
-1. [Hoe werkt de machine?](#hoe-werkt-de-machine)
-2. [Opbouw](#opbouw)
-3. [Veiligheid](#veiligheid)
-4. [Mappenstructuur](#mappenstructuur)
-5. [Elektronica](#elektronica)
-6. [Software](#software)
-7. [Onderdelen printen](#onderdelen-printen)
-8. [Monteren](#monteren)
-9. [Benodigdheden](#benodigdheden)
-10. [Team](#team)
-
----
-
 ## Hoe werkt de machine?
 
 Boven de bakplaat hangt een trechter met beslag. Die trechter rijdt over een rail van de ene bakpositie naar de andere. Zo bakt één pannenkoek:
@@ -58,7 +43,7 @@ Daarna rijdt de trechter terug naar zijn startpositie, en kan de volgende pannen
 | **Elektronica** | Een ESP32 stuurt alles aan via vier stappenmotordrivers. | – |
 | **Bakplaat** | Een gewone pannenkoekenmaker van 30 cm. | Eigen verwarming |
 
-De 3D-bestanden van elk onderdeel vind je in [`Hardware/`](Hardware/README.md).
+De 3D-bestanden van elk onderdeel vind je in [`Hardware/`](Hardware/).
 
 ---
 
@@ -81,7 +66,7 @@ Daarnaast zetten we met de AAN/UIT-schakelaar alle motordrivers in één keer ui
 ## Mappenstructuur
 
 ```text
-virtual_automatische_pannenkoekenmachine/
+AutomatischePannenkoekmachine/
 ├── Documentation/
 │   ├── BOM-list/                          Bestellijst (Excel)
 │   └── ESP32_stappenmotor_aansturing.md   Onze eerste motortest met ESP32 + DRV8825
@@ -89,8 +74,8 @@ virtual_automatische_pannenkoekenmachine/
 │   ├── Elektrisch Schema.drawio           Bronbestand (draw.io)
 │   ├── Elektrisch Schema.png              Afbeelding van het schema
 │   └── Datasheets/                        Datasheets van de componenten
-├── Hardware/                              Alle 3D-bestanden om te printen (zie README.md)
-│   ├── README.md                          Uitleg bij elk bestand
+├── Hardware/                              Alle 3D-bestanden om te printen (zie OVERZICHT.md)
+│   ├── OVERZICHT.md                       Uitleg bij elk bestand
 │   ├── 01_Frame/
 │   ├── 02_Rail/
 │   ├── 03_Trechter/
@@ -109,10 +94,8 @@ virtual_automatische_pannenkoekenmachine/
 
 ## Elektronica
 
-Het volledige schema vind je in [Elektrisch Schema.png](Elektrisch%20schema/Elektrisch%20Schema.png) (bronbestand: [Elektrisch Schema.drawio](Elektrisch%20schema/Elektrisch%20Schema.drawio)). De datasheets van alle componenten staan in [`Elektrisch schema/Datasheets/`](Elektrisch%20schema/Datasheets).
-
-<details>
-<summary><b>Schema bekijken</b></summary>
+<details open>
+<summary><b>Elektrisch schema</b></summary>
 
 ![Elektrisch schema](Elektrisch%20schema/Elektrisch%20Schema.png)
 
@@ -202,32 +185,23 @@ In [`config.h`](Software/include/config.h) staan instellingen die we tijdens het
 
 ## Onderdelen printen
 
-Alle 3D-bestanden staan in [`Hardware/`](Hardware), verdeeld in een map per deelsysteem van de machine:
+Alle 3D-bestanden staan in [`Hardware/`](Hardware/), verdeeld in een map per deelsysteem van de machine:
 
 | Map | Inhoud |
 |---|---|
-| [`01_Frame`](Hardware/01_Frame) | Verbindingsstukken voor het aluminium profiel |
-| [`02_Rail`](Hardware/02_Rail) | Aandrijving, wielen en eindschakelaars van de rail |
-| [`03_Trechter`](Hardware/03_Trechter) | Ophanging en openingsmechanisme van de trechter |
-| [`04_Spatel_en_flipmechanisme`](Hardware/04_Spatel_en_flipmechanisme) | Spatel, draaiende stang en flipmechanisme |
-| [`05_Voeding`](Hardware/05_Voeding) | Behuizing en houder voor de voeding |
-
-Wat elk bestand precies is, lees je in de [README van de Hardware-map](Hardware/README.md).
-
-Wij printen alles zo:
-
-- **Materiaal:** PETG. Dat is sterker dan PLA en kan beter tegen de warmte van de bakplaat.
-- **Wanden:** minstens 4.
-- **Infill:** 30 tot 40 %.
-- **Op het bed:** leg gaten en openingen naar boven, dan heb je geen support nodig.
+| [`01_Frame`](Hardware/01_Frame/) | Verbindingsstukken voor het aluminium profiel |
+| [`02_Rail`](Hardware/02_Rail/) | Aandrijving, wielen en eindschakelaars van de rail |
+| [`03_Trechter`](Hardware/03_Trechter/) | Ophanging en openingsmechanisme van de trechter |
+| [`04_Spatel_en_flipmechanisme`](Hardware/04_Spatel_en_flipmechanisme/) | Spatel, draaiende stang en flipmechanisme |
+| [`05_Voeding`](Hardware/05_Voeding/) | Behuizing en houder voor de voeding |
 
 ---
 
 ## Monteren
 
-1. **Frame:** zet de profielen in elkaar met de hoekverbinders en hoekbeugels uit [`01_Frame`](Hardware/01_Frame).
+1. **Frame:** zet de profielen in elkaar met de hoekverbinders en hoekbeugels uit [`01_Frame`](Hardware/01_Frame/).
 2. **Houders vastzetten:** gebruik M5×8-schroeven met T-moeren. Schuif de T-moeren al in de sleuf voor je het profiel in een houder steekt, achteraf lukt dat niet meer.
-3. **Wielen:** druk een 608-kogellager in elk wiel uit [`02_Rail`](Hardware/02_Rail) en zet het vast met een M8-bout, een afstandsbusje en een borgmoer.
+3. **Wielen:** druk een 608-kogellager in elk wiel uit [`02_Rail`](Hardware/02_Rail/) en zet het vast met een M8-bout, een afstandsbusje en een borgmoer.
 4. **Onderste wiel:** dat zit in een langwerpig gat. Duw het omhoog tot alle wielen goed tegen het profiel zitten en draai het dan vast.
 5. **Riem:** leg de GT2-riem over de pulleys en klem hem vast met de riemklem.
 6. **Eindeloopschakelaars:** monteer er twee aan de startkant van de rail en één bij de bovenste stand van de spatel. Sluit ze aan als NC (zie [Veiligheid](#veiligheid)).
