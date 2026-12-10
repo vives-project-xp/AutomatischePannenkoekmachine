@@ -264,7 +264,8 @@ Wij zijn studenten Elektronica-ICT aan VIVES Hogeschool.
         <img src="https://github.com/Brent69420809.png?size=120" width="100" alt="Brent Vileyn"><br>
         <b>Brent Vileyn</b>
       </a><br>
-      <sub>Game &amp; Entertainment Technology · 2de jaar</sub><br><br>
+      <sub>Game &amp; Entertainment Technology · 2de jaar</sub><br>
+      <b><sub>3D-onderdelen · 3D-model</sub></b><br><br>
       <a href="https://github.com/Brent69420809"><img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white" alt="GitHub"></a>
     </td>
     <td align="center" width="25%">
@@ -272,7 +273,8 @@ Wij zijn studenten Elektronica-ICT aan VIVES Hogeschool.
         <img src="https://github.com/HengdaLin.png?size=120" width="100" alt="Hengda Lin"><br>
         <b>Hengda Lin</b>
       </a><br>
-      <sub>Network &amp; System Administration · 2de jaar</sub><br><br>
+      <sub>Network &amp; System Administration · 2de jaar</sub><br>
+      <b><sub>Solderen · elektrisch schema</sub></b><br><br>
       <a href="https://github.com/HengdaLin"><img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white" alt="GitHub"></a>
     </td>
     <td align="center" width="25%">
@@ -280,7 +282,8 @@ Wij zijn studenten Elektronica-ICT aan VIVES Hogeschool.
         <img src="https://github.com/LarsYse.png?size=120" width="100" alt="Lars Ysebaert"><br>
         <b>Lars Ysebaert</b>
       </a><br>
-      <sub>Game &amp; Entertainment Technology · 2de jaar</sub><br><br>
+      <sub>Game &amp; Entertainment Technology · 2de jaar</sub><br>
+      <b><sub>3D-onderdelen · documentatie</sub></b><br><br>
       <a href="https://github.com/LarsYse"><img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white" alt="GitHub"></a>
     </td>
     <td align="center" width="25%">
@@ -288,10 +291,22 @@ Wij zijn studenten Elektronica-ICT aan VIVES Hogeschool.
         <img src="https://github.com/maurocarlier.png?size=120" width="100" alt="Mauro Carlier"><br>
         <b>Mauro Carlier</b>
       </a><br>
-      <sub>Game &amp; Entertainment Technology · 3de jaar</sub><br><br>
+      <sub>Game &amp; Entertainment Technology · 3de jaar</sub><br>
+      <b><sub>Software · Scrum</sub></b><br><br>
       <a href="https://github.com/maurocarlier"><img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white" alt="GitHub"></a>
     </td>
   </tr>
 </table>
+
+### Wie deed wat?
+
+| Wie | Taken |
+|---|---|
+| **Brent Vileyn** | 3D-onderdelen, vooral het **trechtermechanisme** · de **visuele representatie** (interactief 3D-model) |
+| **Hengda Lin** | **Solderen** van de elektronica · het **elektrisch schema** |
+| **Lars Ysebaert** | 3D-onderdelen, vooral het **spatelmechanisme** · **README**, **documentatie** en **presentatie** |
+| **Mauro Carlier** | **Software** voor de ESP32 · de **poster** · mee de hardware aansluiten · **Scrum** opvolgen |
+
+De kleinere 3D-onderdelen (houders, hoeken en klemmen) hebben Brent en Lars onder elkaar verdeeld.
 
 **Product owner:** Pedro Calleeuw
