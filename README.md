@@ -27,7 +27,7 @@ Boven de bakplaat hangt een trechter met beslag. Die trechter rijdt over een rai
 
 Daarna rijdt de trechter terug naar zijn startpositie, en kan de volgende pannenkoek beginnen.
 
->  Wil je de machine in 3D bekijken? Download [PX3_pannenkoekmachine_3D.html](Media/visuele%20representatie/PX3_pannenkoekmachine_3D.html) en open het in je browser.
+>  Wil je de machine in 3D bekijken? Download [PX3_pannenkoekmachine_bouwboek.html](Media/visuele%20representatie/PX3_pannenkoekmachine_bouwboek.html) en open het in je browser.
 
 ---
 
@@ -68,8 +68,9 @@ Daarnaast zetten we met de AAN/UIT-schakelaar alle motordrivers in één keer ui
 ```text
 AutomatischePannenkoekmachine/
 ├── Documentation/
+│   ├── Architecture/                      Architectuurdocument
 │   ├── BOM-list/                          Aankooplijst (Excel)
-│   └── ESP32_stappenmotor_aansturing.md   Onze eerste motortest met ESP32 + DRV8825
+│   └── README.md                          Waarom we deze componenten kozen
 ├── Elektrisch schema/
 │   ├── Elektrisch Schema.drawio           Bronbestand (draw.io)
 │   ├── Elektrisch Schema.png              Afbeelding van het schema
@@ -83,11 +84,14 @@ AutomatischePannenkoekmachine/
 │   └── 05_Voeding/
 ├── Media/
 │   ├── Poster/                            Poster en projectcanvas
-│   └── visuele representatie/             3D-model van de machine (HTML, open in je browser)
-└── Software/                              Code voor de ESP32 (PlatformIO)
-    ├── platformio.ini
-    ├── include/                           Headers en config.h met alle instellingen
-    └── src/                               Broncode
+│   ├── Video/                             Video van de werkende machine
+│   └── visuele representatie/             Bouwboek en 3D-model (HTML, open in je browser)
+└── Software/
+    ├── README_Software.md                 Onze eerste motortest met ESP32 + DRV8825
+    └── Software/                          Code voor de ESP32 (PlatformIO)
+        ├── platformio.ini
+        ├── include/                       Headers en config.h met alle instellingen
+        └── src/                           Broncode
 ```
 
 ---
@@ -111,7 +115,7 @@ AutomatischePannenkoekmachine/
 
 - Een **ESP32-WROOM-32** is het brein van de machine.
 - Vier **DRV8825**-drivers sturen de stappenmotoren aan. Ze delen één enable-lijn, zodat we ze allemaal tegelijk aan of uit kunnen zetten.
-- Stel de stroomlimiet van elke driver in op een VREF van ongeveer **0,60 V** (1,2 A per fase). Hoe je dat meet, staat in [ESP32_stappenmotor_aansturing.md](Documentation/ESP32_stappenmotor_aansturing.md#4-stroomlimiet-instellen).
+- Stel de stroomlimiet van elke driver in op een VREF van ongeveer **0,60 V** (1,2 A per fase). Hoe je dat meet, staat in [README_Software.md](Software/README_Software.md#4-stroomlimiet-instellen).
 
 ### Pinout
 
@@ -135,34 +139,48 @@ Laat GPIO 0, 2, 5, 12, 15 en 6 tot 11 vrij. Die heeft de ESP32 zelf nodig bij he
 
 ## Software
 
-De code is een **PlatformIO**-project in de map [`Software/`](Software).
+De code is een **PlatformIO**-project in de map [`Software/Software/`](Software/Software).
 
 ### Code op de ESP32 zetten
 
 1. Installeer [Visual Studio Code](https://code.visualstudio.com/) en de extensie **PlatformIO IDE**.
-2. Open de map `Software/` in VS Code.
-3. Kijk in [`platformio.ini`](Software/platformio.ini) of de COM-poort klopt (standaard `COM4`).
+2. Open de map `Software/Software/` in VS Code.
+3. Kijk in [`platformio.ini`](Software/Software/platformio.ini) of de COM-poort klopt (standaard `COM4`).
 4. Klik op **Build** en daarna op **Upload**.
 5. Open de **Serial Monitor** op 115200 baud om mee te kijken.
 
 PlatformIO installeert zelf de bibliotheek [FastAccelStepper](https://github.com/gin66/FastAccelStepper). Die zorgt dat de motoren vlot lopen zonder dat de rest van het programma moet wachten.
 
+### Zo loopt de code
+
+Zet je de AAN/UIT-schakelaar van UIT naar AAN, dan doorloopt de machine één keer de volledige cyclus:
+
+1. **Spatel omhoog:** de spatel draait omhoog tot zijn eindeloopschakelaar.
+2. **Homen:** de rail rijdt naar startpositie 1 (eindeloopschakelaar S2, rechts).
+3. **Gieten:** de trechter giet een pannenkoek op positie 2 en daarna op positie 1.
+4. **Bakken:** elke pannenkoek bakt 1 minuut en 10 seconden (`BAND_BAKTIJD_MS`).
+5. **Omdraaien:** de spatel zakt tot op de kookplaat, de band schuift hem onder de pannenkoek, de spatel gaat een stukje omhoog en de servo draait hem om. Dat gebeurt voor beide pannenkoeken.
+6. **Op het bord:** de tweede kant bakt even lang. Daarna haalt de spatel beide pannenkoeken op en flipt ze bij startpositie 2 in het bord. Dan stopt het programma.
+
+De hoofdlus wacht nooit met `delay()`. Elke module onthoudt zelf in welke stap ze zit, zodat de machine altijd meteen kan reageren op een noodstop of de AAN/UIT-schakelaar.
+
 ### Wat zit waar?
 
 | Bestand | Wat doet het? |
 |---|---|
-| [`config.h`](Software/include/config.h) | Alle pinnen, snelheden, wachttijden en draairichtingen. Wil je iets aanpassen, doe het hier. |
-| [`main.cpp`](Software/src/main.cpp) | Start alles op en luistert naar de AAN/UIT-schakelaar en de seriële commando's. |
-| [`safety.cpp`](Software/src/safety.cpp) | De veiligheid: eindeloopschakelaars, noodstop en het aan- en uitzetten van de drivers. |
-| [`band_home.cpp`](Software/src/band_home.cpp) | Laat de trechter over de rail rijden: naar de start, naar positie 1 en 2, en terug. |
-| [`trechter_motor.cpp`](Software/src/trechter_motor.cpp) | Opent de trechter, wacht even en sluit hem weer. |
-| [`spatel_motor.cpp`](Software/src/spatel_motor.cpp) | Zet de spatel in zijn startpositie tegen de eindeloopschakelaar. |
-| [`band_axis.cpp`](Software/src/band_axis.cpp), [`trechter.cpp`](Software/src/trechter.cpp) | Oudere testcode die niet meer gebruikt wordt. |
+| [`config.h`](Software/Software/include/config.h) | Alle pinnen, snelheden, wachttijden en draairichtingen. Wil je iets aanpassen, doe het hier. |
+| [`main.cpp`](Software/Software/src/main.cpp) | Start alles op, luistert naar de AAN/UIT-schakelaar en de seriële commando's. |
+| [`band_home.cpp`](Software/Software/src/band_home.cpp) | De volledige bakcyclus: rail, gieten, bakken, omdraaien en naar het bord. |
+| [`trechter_motor.cpp`](Software/Software/src/trechter_motor.cpp) | Motor 3: opent de trechter, wacht even en sluit hem weer. |
+| [`spatel_motor.cpp`](Software/Software/src/spatel_motor.cpp) | Motor 4: spatel omhoog tot de eindeloopschakelaar, zakken tot op de kookplaat en optillen. |
+| [`servo_motor.cpp`](Software/Software/src/servo_motor.cpp) | De servo die de spatel omdraait, ook traag zonder te blokkeren. |
+| [`safety.cpp`](Software/Software/src/safety.cpp) | De veiligheid: eindeloopschakelaars, noodstop en het aan- en uitzetten van de drivers. |
+| [`band_axis.cpp`](Software/Software/src/band_axis.cpp), [`trechter.cpp`](Software/Software/src/trechter.cpp) | Oudere testcode die niet meer gebruikt wordt. |
 
 ### Bedienen
 
 - **Starten:** zet de AAN/UIT-schakelaar op AAN. Stond hij al op AAN toen de ESP32 opstartte, zet hem dan eerst even op UIT.
-- **Stoppen:** zet de schakelaar op UIT. Alles staat meteen stil.
+- **Stoppen:** zet de schakelaar op UIT. Alles staat meteen stil en de drivers gaan uit.
 
 Via de Serial Monitor kun je ook commando's typen:
 
@@ -172,14 +190,17 @@ Via de Serial Monitor kun je ook commando's typen:
 | `stop` | Zet de rail en de spatel meteen stil. |
 | `reset` | Heft de noodstop op, zodat je opnieuw kunt starten. |
 
-### Testinstellingen
+### Belangrijkste instellingen
 
-In [`config.h`](Software/include/config.h) staan instellingen die we tijdens het testen gebruiken. Zet ze op `false` als de machine echt moet bakken.
+Deze staan allemaal in [`config.h`](Software/Software/include/config.h).
 
-| Instelling | Wat doet het? |
-|---|---|
-| `TEST_ALLEEN_SPATEL` | Alleen de spatel beweegt. De rail en de trechter blijven stil. |
-| `TEST_NOODSTOP_UIT` | De 24 V-detectie wordt genegeerd. |
+| Instelling | Nu | Wat doet het? |
+|---|---|---|
+| `BAND_BAKTIJD_MS` | 70000 | Baktijd per kant (1 min 10 s). |
+| `BAND_AANTAL_FLIPS` | 2 | Aantal pannenkoeken dat omgedraaid wordt. |
+| `BAND_OPHALEN` | `true` | Pannenkoeken na het bakken naar het bord brengen. |
+| `TEST_ALLEEN_SPATEL` | `false` | Op `true` beweegt alleen de spatel, om te testen. |
+| `TEST_NOODSTOP_UIT` | `true` | De 24 V-detectie wordt genegeerd. Zet op `false` zodra de noodstop aangesloten is. |
 
 ---
 
