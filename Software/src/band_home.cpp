@@ -41,6 +41,13 @@ int32_t stappenVoor(uint32_t ms) {
   return lroundf(BAND_HOME_SNELHEID_HZ * (t - rampTijd));
 }
 
+// Wachttijd na het einde van het flipcommando tot de servo terugdraait:
+// eerst de flipstand bereiken (aan volle snelheid ~SERVO_FLIP_DUUR_MS; bij een
+// trage flip is hij er al), dan nog SERVO_WACHT_NA_FLIP_MS blijven staan.
+uint32_t servoWachtNaFlipMs() {
+  return (SERVO_FLIP_TRAAG_MS == 0 ? SERVO_FLIP_DUUR_MS : 0) + SERVO_WACHT_NA_FLIP_MS;
+}
+
 // Deegposities (vanaf startpositie 1, weg = negatief)
 int32_t deegPositie1() { return -stappenVoor(BAND_POS1_MS); }
 int32_t deegPositie2() { return deegPositie1() - stappenVoor(BAND_LOOPTIJD_MS); }
@@ -65,9 +72,10 @@ uint32_t flipDuurMs() {
                    BAND_SCHUIF_SNELHEID_HZ +
                1000UL * BAND_SCHUIF_SNELHEID_HZ / BAND_HOME_VERSNELLING;
   t += SPATEL_STAPPEN_OPTILLEN * 1000UL / SPATEL_SNELHEID_TRAAG_HZ + spatelRampTraag;
-  // Flip gebeurt tijdens het optillen; daarna rest van de wachttijd + terugdraaien
-  t += SERVO_FLIP_TRAAG_MS;  // trage flip na het optillen
-  t += (SERVO_DRAAI_MS > SERVO_FLIP_DUUR_MS ? SERVO_DRAAI_MS - SERVO_FLIP_DUUR_MS : 0);
+  // Stukje terugrijden voor de flip, dan flip + rest van de wachttijd + terugdraaien
+  t += (uint32_t)BAND_TERUG_VOOR_FLIP * 1000UL / BAND_HOME_SNELHEID_HZ + bandRamp;
+  t += SERVO_FLIP_TRAAG_MS;  // flip na het optillen
+  t += servoWachtNaFlipMs();
   t += SERVO_DRAAI_MS;
   t += (SPATEL_STAPPEN_OMLAAG - min(SPATEL_STAPPEN_OPTILLEN, SPATEL_STAPPEN_OPHALEN)) *
            1000UL / SPATEL_SNELHEID_HZ + spatelRamp;
@@ -124,6 +132,8 @@ void BandHome::start() {
   _m1->setSpeedInHz(BAND_HOME_SNELHEID_HZ);
   _m2->setSpeedInHz(BAND_HOME_SNELHEID_HZ);
   _opStart2 = false;
+  // Test zonder trechter: de band mag al op startpositie 2 staan bij de start
+  if (TEST_ZONDER_TRECHTER) _opStart2 = schakelaarStart2();
   _tGeflipt[0] = _tGeflipt[1] = 0;
   Serial.printf("Band: start cyclus (tijd tussen trechter 1 en 2: %lu ms)\n",
                 (unsigned long)flipDuurMs());
@@ -190,6 +200,7 @@ void BandHome::startFlip(uint8_t nummer) {
 }
 
 uint32_t BandHome::zakMoment() const {
+  if (TEST_ZONDER_TRECHTER) return millis();  // test: niet wachten, meteen zakken
   if (isOphalen()) {
     // Tweede kant even lang als de eerste: baktijd na het einde van de flip
     return _tGeflipt[pannenkoek() - 1] + BAND_BAKTIJD_MS - SPATEL_OMLAAG_DUUR_MS;
@@ -236,7 +247,19 @@ void BandHome::update() {
 
   switch (_fase) {
     case Fase::SPATEL_BOVEN:
-      if (SpatelMotor::isKlaar()) startHomen();
+      if (SpatelMotor::isKlaar()) {
+        if (TEST_ZONDER_TRECHTER) {
+          // Test: geen deeg, meteen naar startpositie 2 en dan flippen
+          Serial.println(F("Band: TEST zonder trechter, naar startpositie 2 (links)..."));
+          _t1 = millis();
+          _m1->runBackward();
+          _m2->runBackward();
+          _fase = Fase::NAAR_START2;
+          _sinds = millis();
+        } else {
+          startHomen();
+        }
+      }
       break;
 
     case Fase::ZOEKT:
@@ -388,7 +411,8 @@ void BandHome::update() {
         if (isOphalen()) {
           SpatelMotor::optillenZonderFlip(SPATEL_STAPPEN_OPHALEN);  // flip pas bij het bord
         } else {
-          SpatelMotor::optillen(SPATEL_STAPPEN_OPTILLEN);  // daarna servo naar 180
+          // Flip pas na het terugrijden (BAND_TERUG_VOOR_FLIP)
+          SpatelMotor::optillenZonderFlip(SPATEL_STAPPEN_OPTILLEN);
         }
         _fase = Fase::SPATEL_OPTILLEN;
       }
@@ -405,11 +429,26 @@ void BandHome::update() {
           _fase = Fase::NAAR_BORD;
           _sinds = millis();
         } else {
-          // Spatel is boven en de trage flip is gestart
-          _flipGeregistreerd = false;
-          _fase = Fase::SERVO_180;
+          // Spatel is boven: eerst een stukje terug (richting startpositie 2)
+          Serial.printf("Band: %ld stappen terug voor de flip\n", (long)BAND_TERUG_VOOR_FLIP);
+          if (_m1->move(-BAND_TERUG_VOOR_FLIP) != MOVE_OK ||
+              _m2->move(-BAND_TERUG_VOOR_FLIP) != MOVE_OK) {
+            fout("move mislukt");
+            break;
+          }
+          _fase = Fase::TERUG_VOOR_FLIP;
           _sinds = millis();
         }
+      }
+      break;
+
+    case Fase::TERUG_VOOR_FLIP:
+      if (staatStil()) {
+        // Pas nu de servo laten flippen
+        ServoMotor::naarPulsTraag(SERVO_FLIP_US, SERVO_FLIP_TRAAG_MS);
+        _flipGeregistreerd = false;
+        _fase = Fase::SERVO_180;
+        _sinds = millis();
       }
       break;
 
@@ -440,7 +479,7 @@ void BandHome::update() {
         _tGeflipt[pannenkoek() - 1] = millis();
         Serial.printf("Band: pannenkoek %u geflipt (%lu ms na T1)\n", pannenkoek(),
                       (unsigned long)sindsT1);
-      } else if (millis() - _sinds + SERVO_FLIP_DUUR_MS >= SERVO_DRAAI_MS) {
+      } else if (millis() - _sinds >= servoWachtNaFlipMs()) {
         ServoMotor::zetPuls(SERVO_RUST_US);  // SERVO_TERUG_GRADEN terug
         _fase = Fase::SERVO_0;
         _sinds = millis();
@@ -453,6 +492,13 @@ void BandHome::update() {
         if (_flip < laatste) {
           SpatelMotor::naarBoven();  // klaar maken voor de volgende taak
           _fase = Fase::SPATEL_TERUG_BOVEN;
+        } else if (BAND_HERHALEN) {
+          // Opnieuw beginnen zolang de AAN-schakelaar aan staat (UIT -> stop()).
+          Serial.println(F("Band: beide pannenkoeken in het bord, nieuwe cyclus"));
+          start();  // spatel naar eindloop, dan band homen, ...
+          // De band staat nog bewust op startpositie 2: niet als fout zien.
+          // Wordt vanzelf vrijgegeven zodra de band ervan wegrijdt.
+          _opStart2 = schakelaarStart2();
         } else {
           _fase = Fase::KLAAR;
           Serial.println(BAND_OPHALEN ? F("Band: beide pannenkoeken in het bord, programma gestopt")
@@ -486,6 +532,7 @@ const char *BandHome::faseNaam() const {
     case Fase::SPATEL_OMLAAG:      return "SPATEL ZAKT";
     case Fase::TERUG_KORT:         return "BAND KORT TERUG";
     case Fase::SPATEL_OPTILLEN:    return "SPATEL OMHOOG";
+    case Fase::TERUG_VOOR_FLIP:    return "TERUG VOOR FLIP";
     case Fase::NAAR_BORD:          return "NAAR HET BORD";
     case Fase::SERVO_180:          return "SERVO 180";
     case Fase::SERVO_0:            return "SERVO TERUG NAAR 0";

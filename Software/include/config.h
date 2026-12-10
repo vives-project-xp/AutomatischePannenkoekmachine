@@ -161,16 +161,29 @@ constexpr int32_t BAND_SCHUIF_EXTRA_P1 = 50;
 // Ophalen (voor het bord): beide pannenkoeken zoveel stappen extra schuiven (~1,5 cm),
 // bovenop de gewone afstand (en bovenop BAND_SCHUIF_EXTRA_P1 voor pannenkoek 1).
 constexpr int32_t BAND_SCHUIF_EXTRA_OPHALEN = 75;
+// Na het ophalen de volledige cyclus herhalen zolang de AAN-schakelaar aan staat
+// (false = na de tweede pannenkoek stoppen). Werkt alleen met BAND_OPHALEN = true.
+constexpr bool BAND_HERHALEN = true;
 // Daarna spatel zoveel stappen omhoog, dan servo naar 180 graden
 constexpr int32_t SPATEL_STAPPEN_OPTILLEN = 50;
+// Flip: na het optillen rijdt de band zoveel stappen terug (richting startpositie 2,
+// tegengesteld aan het schuiven) en pas daarna draait de servo. ~2 cm bij 5 stappen/mm.
+// 0 = niet terugrijden.
+constexpr int32_t BAND_TERUG_VOOR_FLIP = 300;  // ~6 cm (was 100)
+// TEST zonder deeg: geen trechter en geen baktijd. Spatel omhoog, band naar
+// startpositie 2, dan meteen beide flips na elkaar. false = normale cyclus.
+constexpr bool TEST_ZONDER_TRECHTER = false;
 // Ophalen: spatel zoveel stappen omhoog voor de rit naar het bord
 constexpr int32_t SPATEL_STAPPEN_OPHALEN = 40;
 // Zo lang wachten na elk servocommando (180 graden en terug naar 0)
 constexpr uint32_t SERVO_DRAAI_MS      = 1000;
 // Zo lang heeft de servo nodig om aan volle snelheid naar de flipstand te
-// draaien (geschat). De flip gebeurt na het optillen, dubbel zo traag.
+// draaien (geschat). De flip gebeurt na het optillen.
 constexpr uint32_t SERVO_FLIP_DUUR_MS  = 500;
-constexpr uint32_t SERVO_FLIP_TRAAG_MS = 500;  // duur van de flip (was 1000)
+// Duur van de flip: 0 = volle snelheid van de servo (was 500, daarvoor 1000)
+constexpr uint32_t SERVO_FLIP_TRAAG_MS = 0;
+// Na het flippen zo lang in de flipstand blijven staan voor de servo terugdraait
+constexpr uint32_t SERVO_WACHT_NA_FLIP_MS = 1000;
 // Eindschakelaars aan de twee uiteinden van de band:
 // S2 (GPIO17) = startpositie 1 (rechts), S1 (GPIO16) = startpositie 2 (links).
 // Draaien de motoren naar links i.p.v. rechts: zet dit om.
