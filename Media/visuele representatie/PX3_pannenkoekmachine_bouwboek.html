@@ -1343,7 +1343,13 @@ for(const s of[-1,1]){
 }
 // 6 eindschakelaars S1/S2
 ST(6,[0,12,0]);TAG='Eindschakelaar S1/S2 + houder';
-const swLeds=[],levers=[];for(const e of[-1,1]){SUB(e<0?0:1,[0,12,0]);part('swHolder',mBlk,[0,0,1],[1,0,0],[0,1,0],[151.6,107.8,0],[19,22,35.9*e],S,-e);box(1.2,.7,2,M(0x111111),19,24.9,36.9*e);const lv=box(.9,.1,1.5,mSteel,19,25.35,36.1*e);const ld=box(.3,.3,.3,M(0x441111),19.75,24.9,37.6*e);swLeds.push(ld);if(e<0)levers.push(lv);TAG='Bout M5 (eindschakelaarhouder)';cyl(.42,.42,.45,mSteel,18.38,22.88,39.39*e,S,16);cyl(.2,.2,.05,M(0x222222),18.38,23.12,39.39*e,S,6);TAG='Eindschakelaar S1/S2 + houder'}
+const swLeds=[],levers=[];for(const e of[-1,1]){SUB(e<0?0:1,[0,12,0]);part('swHolder',mBlk,[0,0,1],[1,0,0],[0,1,0],[109,102,0],[19,22,38*e],S,-e);
+ {const ls=-e,g=new THREE.Group();g.position.set(19.62,24.015,34.82*e);S.add(g);
+  const bm=M(0x18181a,{roughness:.5});swLeds.push(box(2.78,1.03,1.59,bm,0,0,ls*.285,g));box(1.1,.02,.8,M(0xf4f4f0,{roughness:.8}),.2,.525,ls*.3,g);
+  for(const x of[-.85,0,.85])box(.08,.5,.35,mSteel,x,-.1,ls*(.285-.795-.15),g);
+  const lv=new THREE.Group();lv.position.set(-1.15,.2,ls*1.09);g.add(lv);box(2.5,.05,.42,mSteel,1.25,0,ls*.03,lv);cyl(.22,.22,.36,mSteel,2.45,0,ls*.28,lv,16);box(.25,.25,.12,M(0x333333),0,0,-ls*.05,g).position.set(-1.15,.2,ls*1.03);
+  lv.userData.r0=-ls*.16;lv.userData.dr=ls*.12;lv.rotation.y=lv.userData.r0;if(e<0)levers.push(lv)}
+ TAG='Bout M5×10 + T-moer (eindschakelaarhouder)';{const bz=(38-.77)*e;cyl(.42,.42,.5,mSteel,19,22.9,bz,S,20);cyl(.21,.21,.06,M(0x1c1c1c),19,23.15,bz,S,6);cyl(.25,.25,1.05,mSteel,19,22.13,bz,S,12);for(let k=0;k<5;k++)cyl(.265,.265,.05,mSteel,19,21.7+k*.18,bz,S,12);box(1.0,.38,1.0,M(0x9aa0a6,{metalness:.6,roughness:.4}),19,21.52,bz);}TAG='Eindschakelaar S1/S2 + houder'}
 // 16 kookplaat, stopper, bord
 const PZ=-12;ST(16,[0,25,0]);TAG='Kookplaat CL-CR3 (Ø30 cm)';SUB(0,[0,25,0]);
 const base=add(new THREE.Mesh(new THREE.LatheGeometry([[0,0],[14.9,0],[15.3,.3],[15.4,1.5],[15.25,3.2],[14.9,3.4],[0,3.4]].map(p=>new THREE.Vector2(...p)),72),mSteel),S);base.position.z=PZ;for(let k=0;k<4;k++){const a=k*PI/2+PI/4;cyl(1.3,1.5,.8,mBlk,11*Math.cos(a),-.4,PZ+11*Math.sin(a),S,16)}
@@ -1570,7 +1576,7 @@ function frame(now){const dt=Math.min(.1,(now-prev)/1000);prev=now;if(play){T+=d
  const mw=rig(s.G,s.th,s.ph);
  belts.forEach(b=>b.t.offset.x=b.k*s.G/.58);pulleys.forEach(p=>p.rotation.y=s.G/.85);
  motors.forEach(n=>glowM(n.userData.body,act.includes('belt'),k));glowM(fMot.userData.body,act.includes('funnel'),k);glowM(servo.material,act.includes('servo'),k);glowM(m4.userData.body,act.includes('arm'),k);p20.rotation.x=-s.th*D*3;
- swLeds.forEach(l=>l.material.emissive.setHex(s.sw?0xff2a1a:0));levers.forEach(l=>l.rotation.x=s.sw?-.25:0);
+ swLeds.forEach(l=>l.material.emissive.setHex(s.sw?0xff2a1a:0));levers.forEach(l=>l.rotation.y=l.userData.r0+(s.sw?l.userData.dr:0));
  hotTop.material.emissive.setHex(act.includes('heat')?0x7a2008:0);hotTop.material.emissiveIntensity=act.includes('heat')?.6+.4*k:1;
  // trechter + opener
  const lift=s.plug*2.4;plug.position.y=lift;spoolG.rotation.z=-lift*1.6;lev.rotation.z=s.plug*.2;{const a=lev.localToWorld(V(11.4,.6,0)),b=spoolG.localToWorld(V(-1.2,.9,0));fg.worldToLocal(a);fg.worldToLocal(b);const m=a.clone().add(b).multiplyScalar(.5);rope.position.copy(m);rope.scale.y=a.distanceTo(b);rope.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize())}
