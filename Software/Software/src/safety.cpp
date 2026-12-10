@@ -91,6 +91,7 @@ bool s1Geraakt() { return s1.stabiel; }  // NC-contact: HIGH = geraakt/kabel los
 
 bool s2Geraakt() { return s2.stabiel; }  // NC-contact: HIGH = geraakt/kabel los
 
+
 bool spatelGeraakt() { return spatel.stabiel; }  // NC-contact: HIGH = geraakt/kabel los
 
 bool aanUitAan() { return AAN_UIT_AAN_IS_LAAG ? !aanUit.stabiel : aanUit.stabiel; }

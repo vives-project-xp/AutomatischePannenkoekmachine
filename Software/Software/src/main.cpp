@@ -1,14 +1,12 @@
 /*
  * main.cpp
  *
- * Opstarten en hoofdlus van de automatische pannenkoekmachine. In deze stap
- * doen alleen de twee bandmotoren (motor 1 en 2) iets: zodra de AAN/UIT-
- * schakelaar van UIT naar AAN gaat, homen ze, rijden naar positie 1 en 2 en
- * keren terug naar de startpositie. Dit herhaalt zich elke minuut.
- * Op positie 1 en 2 opent en sluit de trechter (motor 3, trechter_motor.cpp).
- * Motor 4 (spatel): omhoog tot de eindschakelaar op GPIO21 (spatel_motor.cpp).
+ * Opstarten en hoofdlus van de automatische pannenkoekmachine.
+ * Zodra de AAN/UIT-schakelaar van UIT naar AAN gaat, loopt een keer de
+ * volledige cyclus (band_home.cpp): spatel omhoog, band homen, trechter op
+ * positie 1 en 2, terug, en precies 60 s na de eerste trechter zakt de spatel
+ * op positie 1, schuift de band kort terug en draait de servo naar 180 graden.
  * Met TEST_ALLEEN_SPATEL (config.h) werkt alleen de spatel en staan motor 1-3 stil.
- * De servo doet nog niets (pin vast LAAG).
  * Seriele commando's (115200 baud): stop, status, reset.
  * De loop blokkeert nooit.
  */
@@ -18,6 +16,7 @@
 #include "band_home.h"
 #include "config.h"
 #include "safety.h"
+#include "servo_motor.h"
 #include "spatel_motor.h"
 #include "trechter_motor.h"
 
@@ -74,9 +73,7 @@ void setup() {
 
   Safety::begin();  // als eerste: drivers uit en noodstop controleren
 
-  // Servo vast LAAG: die doet voorlopig niets.
-  digitalWrite(PIN_SERVO, LOW);
-  pinMode(PIN_SERVO, OUTPUT);
+  ServoMotor::begin();  // servo PWM klaarzetten, nog zonder puls
 
   engine.init();
   if (!band.begin(engine)) {
@@ -128,5 +125,6 @@ void loop() {
   band.update();
   TrechterMotor::update();
   SpatelMotor::update();
+  ServoMotor::update();
   leesSerieel();
 }
