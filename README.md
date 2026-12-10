@@ -234,6 +234,23 @@ Alle 3D-bestanden staan in [`Hardware/`](Hardware/), verdeeld in een map per dee
 | 1 | Crêpemaker CosyLife CL-CR3 | Bakplaat |
 
 De volledige lijst met winkels, prijzen en links staat in de [aankooplijst](Documentation/BOM-list/aankooplijst.xlsx).
+
+---
+
+## Problemen en mogelijke oplossingen
+
+### De pannenkoek landt niet in het midden
+
+Het omdraaien lukt, maar de pannenkoek landt telkens naast zijn plek. Daardoor kan de spatel hem daarna niet meer opnemen. Sneller, trager, hoger of lager draaien hielp niet: de draaias zit aan de zijkant van de spatel, waardoor de pannenkoek altijd naar de andere kant van die as valt.
+
+| Oplossing | Hoe? | Extra motor | Kost |
+|---|---|---|---|
+| **Draaias door het midden** | Een 3D-geprint tussenstuk zodat de spatel rond zijn midden draait. De pannenkoek valt dan recht naar beneden, op dezelfde plek. | Nee | Laag |
+| **Tweede rail op de rail** | Het spateldeel kan ook zijwaarts bewegen en de pannenkoek oppikken waar hij geland is. | Ja | Hoog |
+| **Dichtklappende bakplaat** | Een tweede warme plaat bakt de bovenkant, zodat omdraaien niet meer nodig is. | Ja | Hoog |
+
+**Ons plan:** de draaias door het midden uitwerken, omdat die geen extra motor nodig heeft. De twee andere oplossingen passen niet in ons budget.
+
 ---
 
 ## Team
