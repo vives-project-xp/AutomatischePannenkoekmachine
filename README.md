@@ -28,6 +28,8 @@ Boven de bakplaat hangt een trechter met beslag. Die trechter rijdt over een rai
 Daarna rijdt de trechter terug naar zijn startpositie, en kan de volgende pannenkoek beginnen.
 
 >  Wil je de machine in 3D bekijken? Download [PX3_pannenkoekmachine_bouwboek.html](Media/visuele%20representatie/PX3_pannenkoekmachine_bouwboek.html) en open het in je browser.
+>
+> Wil je de machine aan het werk zien? Bekijk de [video op YouTube](https://www.youtube.com/watch?v=KGCvV5IQVws).
 
 ---
 
@@ -77,6 +79,8 @@ AutomatischePannenkoekmachine/
 │   └── Datasheets/                        Datasheets van de componenten
 ├── Hardware/                              Alle 3D-bestanden om te printen (zie OVERZICHT.md)
 │   ├── OVERZICHT.md                       Uitleg bij elk bestand
+│   ├── Montage README.md                  Stap voor stap de machine bouwen
+│   ├── img/                               Afbeeldingen bij de montagehandleiding
 │   ├── 01_Frame/
 │   ├── 02_Rail/
 │   ├── 03_Trechter/
@@ -84,14 +88,13 @@ AutomatischePannenkoekmachine/
 │   └── 05_Voeding/
 ├── Media/
 │   ├── Poster/                            Poster en projectcanvas
+│   ├── Presentatie/                       Eindpresentatie (PowerPoint)
 │   ├── Video/                             Video van de werkende machine
 │   └── visuele representatie/             Bouwboek en 3D-model (HTML, open in je browser)
-└── Software/
-    ├── README_Software.md                 Onze eerste motortest met ESP32 + DRV8825
-    └── Software/                          Code voor de ESP32 (PlatformIO)
-        ├── platformio.ini
-        ├── include/                       Headers en config.h met alle instellingen
-        └── src/                           Broncode
+└── Software/                              Code voor de ESP32 (PlatformIO)
+    ├── platformio.ini
+    ├── include/                           Headers en config.h met alle instellingen
+    └── src/                               Broncode
 ```
 
 ---
@@ -109,13 +112,13 @@ AutomatischePannenkoekmachine/
 
 - **Mean Well UHP-350-24** zet 230 V om naar 24 V voor de stappenmotoren.
 - **Pololu D24V10F5** maakt daar 5 V van voor de ESP32.
-- Een regelbare **XL4015**-step-down, ingesteld op 6 V, voedt de servo.
+- Een regelbare **XL4015**-step-down, ingesteld op 7,4 V, voedt de servo.
 
 **Aansturing**
 
 - Een **ESP32-WROOM-32** is het brein van de machine.
 - Vier **DRV8825**-drivers sturen de stappenmotoren aan. Ze delen één enable-lijn, zodat we ze allemaal tegelijk aan of uit kunnen zetten.
-- Stel de stroomlimiet van elke driver in op een VREF van ongeveer **0,60 V** (1,2 A per fase). Hoe je dat meet, staat in [README_Software.md](Software/README_Software.md#4-stroomlimiet-instellen).
+- Stel de stroomlimiet van elke driver in op een VREF van ongeveer **0,60 V** (1,2 A per fase). Meet die spanning met een multimeter tussen het potentiometertje op de driver en GND, en draai aan het potentiometertje tot je ongeveer 0,60 V ziet. Doe dit terwijl de 24 V aan staat, maar zonder dat de motor beweegt.
 
 ### Pinout
 
@@ -139,13 +142,13 @@ Laat GPIO 0, 2, 5, 12, 15 en 6 tot 11 vrij. Die heeft de ESP32 zelf nodig bij he
 
 ## Software
 
-De code is een **PlatformIO**-project in de map [`Software/Software/`](Software/Software).
+De code is een **PlatformIO**-project in de map [`Software/`](Software/).
 
 ### Code op de ESP32 zetten
 
 1. Installeer [Visual Studio Code](https://code.visualstudio.com/) en de extensie **PlatformIO IDE**.
-2. Open de map `Software/Software/` in VS Code.
-3. Kijk in [`platformio.ini`](Software/Software/platformio.ini) of de COM-poort klopt (standaard `COM4`).
+2. Open de map `Software/` in VS Code.
+3. Kijk in [`platformio.ini`](Software/platformio.ini) of de COM-poort klopt (standaard `COM4`).
 4. Klik op **Build** en daarna op **Upload**.
 5. Open de **Serial Monitor** op 115200 baud om mee te kijken.
 
@@ -168,14 +171,14 @@ De hoofdlus wacht nooit met `delay()`. Elke module onthoudt zelf in welke stap z
 
 | Bestand | Wat doet het? |
 |---|---|
-| [`config.h`](Software/Software/include/config.h) | Alle pinnen, snelheden, wachttijden en draairichtingen. Wil je iets aanpassen, doe het hier. |
-| [`main.cpp`](Software/Software/src/main.cpp) | Start alles op, luistert naar de AAN/UIT-schakelaar en de seriële commando's. |
-| [`band_home.cpp`](Software/Software/src/band_home.cpp) | De volledige bakcyclus: rail, gieten, bakken, omdraaien en naar het bord. |
-| [`trechter_motor.cpp`](Software/Software/src/trechter_motor.cpp) | Motor 3: opent de trechter, wacht even en sluit hem weer. |
-| [`spatel_motor.cpp`](Software/Software/src/spatel_motor.cpp) | Motor 4: spatel omhoog tot de eindeloopschakelaar, zakken tot op de kookplaat en optillen. |
-| [`servo_motor.cpp`](Software/Software/src/servo_motor.cpp) | De servo die de spatel omdraait, ook traag zonder te blokkeren. |
-| [`safety.cpp`](Software/Software/src/safety.cpp) | De veiligheid: eindeloopschakelaars, noodstop en het aan- en uitzetten van de drivers. |
-| [`band_axis.cpp`](Software/Software/src/band_axis.cpp), [`trechter.cpp`](Software/Software/src/trechter.cpp) | Oudere testcode die niet meer gebruikt wordt. |
+| [`config.h`](Software/include/config.h) | Alle pinnen, snelheden, wachttijden en draairichtingen. Wil je iets aanpassen, doe het hier. |
+| [`main.cpp`](Software/src/main.cpp) | Start alles op, luistert naar de AAN/UIT-schakelaar en de seriële commando's. |
+| [`band_home.cpp`](Software/src/band_home.cpp) | De volledige bakcyclus: rail, gieten, bakken, omdraaien en naar het bord. |
+| [`trechter_motor.cpp`](Software/src/trechter_motor.cpp) | Motor 3: opent de trechter, wacht even en sluit hem weer. |
+| [`spatel_motor.cpp`](Software/src/spatel_motor.cpp) | Motor 4: spatel omhoog tot de eindeloopschakelaar, zakken tot op de kookplaat en optillen. |
+| [`servo_motor.cpp`](Software/src/servo_motor.cpp) | De servo die de spatel omdraait, ook traag zonder te blokkeren. |
+| [`safety.cpp`](Software/src/safety.cpp) | De veiligheid: eindeloopschakelaars, noodstop en het aan- en uitzetten van de drivers. |
+| [`band_axis.cpp`](Software/src/band_axis.cpp), [`trechter.cpp`](Software/src/trechter.cpp) | Oudere testcode die niet meer gebruikt wordt. |
 
 ### Bedienen
 
@@ -192,7 +195,7 @@ Via de Serial Monitor kun je ook commando's typen:
 
 ### Belangrijkste instellingen
 
-Deze staan allemaal in [`config.h`](Software/Software/include/config.h).
+Deze staan allemaal in [`config.h`](Software/include/config.h).
 
 | Instelling | Nu | Wat doet het? |
 |---|---|---|
@@ -248,7 +251,7 @@ Alle 3D-bestanden staan in [`Hardware/`](Hardware/), verdeeld in een map per dee
 | 1 | ESP32-WROOM-32 | Besturing |
 | 1 | Mean Well UHP-350-24 | 24 V-voeding |
 | 1 | Pololu D24V10F5 | 5 V voor de ESP32 |
-| 1 | XL4015-step-down (regelbaar) | 6 V voor de servo |
+| 1 | XL4015-step-down (regelbaar) | 7,4 V voor de servo |
 | 3 | Eindeloopschakelaar | Startpositie en noodstop |
 | 1 | AAN/UIT-schakelaar | Machine starten en stoppen |
 | 1 | Rvs-doseertrechter 1 L (Ø 13 cm) | Trechter |
@@ -260,17 +263,25 @@ De volledige lijst met winkels, prijzen en links staat in de [aankooplijst](Docu
 
 ## Problemen en mogelijke oplossingen
 
-### De pannenkoek landt niet in het midden
+### De pannenkoek landt niet terug op de spatel
 
-Het omdraaien lukt, maar de pannenkoek landt telkens naast zijn plek. Daardoor kan de spatel hem daarna niet meer opnemen. Sneller, trager, hoger of lager draaien hielp niet: de draaias zit aan de zijkant van de spatel, waardoor de pannenkoek altijd naar de andere kant van die as valt.
+Het omdraaien lukt, maar de draaias zit in het midden van de spatel. Als de servo draait, vliegt de pannenkoek naar de zijkant en landt hij niet meer mooi in het midden. Daardoor valt hij van de spatel wanneer die hem daarna wil oppakken om op het bord te leggen.
 
 | Oplossing | Hoe? | Extra motor | Kost |
 |---|---|---|---|
-| **Draaias door het midden** | Een 3D-geprint tussenstuk zodat de spatel rond zijn midden draait. De pannenkoek valt dan recht naar beneden, op dezelfde plek. | Nee | Laag |
+| **Spatel naast de as** | Hang de spatel naast de draaias in plaats van erop. Bij het omdraaien valt de pannenkoek aan de andere kant van de as, net onder de plek waar de spatel dan staat. Zo kan hij hem meteen weer oppakken. | Nee | Laag |
 | **Tweede rail op de rail** | Het spateldeel kan ook zijwaarts bewegen en de pannenkoek oppikken waar hij geland is. | Ja | Hoog |
 | **Dichtklappende bakplaat** | Een tweede warme plaat bakt de bovenkant, zodat omdraaien niet meer nodig is. | Ja | Hoog |
 
-**Ons plan:** de draaias door het midden uitwerken, omdat die geen extra motor nodig heeft. De twee andere oplossingen passen niet in ons budget.
+**Ons plan:** de spatel naast de as hangen (een idee van onze leerkracht), omdat dat geen extra motor nodig heeft. De twee andere oplossingen passen niet in ons budget.
+
+### Het beslag is niet altijd even dik
+
+Hoeveel beslag er op de plaat komt, regelen we met de tijd dat de trechter openstaat (`TRECHTER_M_WACHT_MS` in `config.h`). Maar dik beslag loopt minder uit dan dun beslag, dus bij dezelfde tijd is de pannenkoek niet altijd even groot. Bij het testen merkten we dat we goed moeten opletten dat de pannenkoekenmix altijd ongeveer hetzelfde is.
+
+### Vertraging bij de start
+
+Het duurde een paar weken voor alles besteld en geleverd was. Zonder onderdelen konden we niet bouwen of testen, dus het project liep in het begin wat vertraging op.
 
 ---
 
