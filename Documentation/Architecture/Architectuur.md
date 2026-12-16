@@ -44,9 +44,10 @@ De code bestaat uit een paar modules. Elke module regelt één deel van de machi
 | `main.cpp` | Start alles op en luistert naar de AAN/UIT-schakelaar. |
 | `config.h` | Alle pinnen en instellingen op één plek. |
 | `safety` | Eindeloopschakelaars, noodstop en drivers aan/uit. |
-| `band_home` | Laat de trechter over de rail rijden. |
+| `band_home` | De volledige bakcyclus: rail, gieten, bakken, omdraaien en naar het bord. |
 | `trechter_motor` | Opent en sluit de trechter. |
-| `spatel_motor` | Zet de spatel in zijn startpositie. |
+| `spatel_motor` | Spatel omhoog tot de eindeloopschakelaar, zakken tot op de kookplaat en optillen. |
+| `servo_motor` | Draait de spatel om. |
 
 De code wacht nooit met `delay()`. Zo kan de machine altijd meteen reageren op een noodstop.
 

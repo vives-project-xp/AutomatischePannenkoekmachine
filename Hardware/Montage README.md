@@ -2,7 +2,7 @@
 
 Hier lees je hoe je de pannenkoekmachine stap voor stap in elkaar zet. Bij elke stap staat wat je nodig hebt en wat je moet doen. Op de afbeelding is telkens het deel dat erbij komt **oranje** gekleurd.
 
-> Terug naar de [hoofd-README](../../README.md) · 3D-bestanden: zie [Hardware](../../Hardware/) · Aankooplijst: zie [BOM-list](../BOM-list/)
+> Terug naar de [hoofd-README](../README.md) · 3D-bestanden: zie [Hardware](./) · Aankooplijst: zie [BOM-list](../Documentation/BOM-list/aankooplijst.xlsx)
 >
 > Zie je het liever bewegen? Open dan het interactieve 3D-bouwboek (`PX3_pannenkoekmachine_bouwboek.html`) in je browser.
 
@@ -41,7 +41,7 @@ Hier lees je hoe je de pannenkoekmachine stap voor stap in elkaar zet. Bij elke 
 
 **Eerst printen**
 
-Print alle onderdelen uit de map [Hardware](../../Hardware/). Bij elke stap staat welke bestanden je daarvoor nodig hebt.
+Print alle onderdelen uit de map [Hardware](./). Bij elke stap staat welke bestanden je daarvoor nodig hebt.
 
 **Profielen op maat zagen**
 
@@ -71,8 +71,8 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 |---|---|---|
 | 2 | Profiel 20×20, 730 mm | |
 | 2 | Profiel 20×20, 360 mm | |
-| 4 | Hoekverbinder 3-weg met voet (2 groen, 2 oranje) | [`frame_hoekverbinder_3weg_met_voet.3mf`](../../Hardware/01_Frame/frame_hoekverbinder_3weg_met_voet.3mf) |
-| – | M5×8 + T-moer, één per gat | [`frame_tmoer_sleuf6.3mf`](../../Hardware/01_Frame/frame_tmoer_sleuf6.3mf) |
+| 4 | Hoekverbinder 3-weg met voet (2 groen, 2 oranje) | [`frame_hoekverbinder_3weg_met_voet.3mf`](01_Frame/frame_hoekverbinder_3weg_met_voet.3mf) |
+| – | M5×8 + T-moer, één per gat | [`frame_tmoer_sleuf6.3mf`](01_Frame/frame_tmoer_sleuf6.3mf) |
 
 1. Leg de twee lange profielen evenwijdig naast elkaar.
 2. Zet de twee korte profielen ertussen, één aan elk uiteinde.
@@ -102,8 +102,8 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 |---|---|---|
 | 2 | Profiel 20×20, 730 mm (rail) | |
 | 1 | Profiel 20×20, 360 mm | |
-| 4 | Hoekbeugel | [`frame_hoekbeugel_groot.3mf`](../../Hardware/01_Frame/frame_hoekbeugel_groot.3mf) |
-| – | M5×8 + T-moer | [`frame_tmoer_sleuf6.3mf`](../../Hardware/01_Frame/frame_tmoer_sleuf6.3mf) |
+| 4 | Hoekbeugel | [`frame_hoekbeugel_groot.3mf`](01_Frame/frame_hoekbeugel_groot.3mf) |
+| – | M5×8 + T-moer | [`frame_tmoer_sleuf6.3mf`](01_Frame/frame_tmoer_sleuf6.3mf) |
 
 1. Leg de twee rails bovenop de staanders.
 2. Zet aan de motorkant bovenaan het dwarsprofiel tussen de rails.
@@ -119,7 +119,7 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 
 | Aantal | Onderdeel | Bestand |
 |---|---|---|
-| 2 | Motorhouder | [`rail_motorhouder_lang.stl`](../../Hardware/02_Rail/rail_motorhouder_lang.stl) |
+| 2 | Motorhouder | [`rail_motorhouder_lang.stl`](02_Rail/rail_motorhouder_lang.stl) |
 | 2 | NEMA17-stappenmotor | |
 | 2 | GT2-pulley 20 tanden (5 mm as) | |
 
@@ -135,7 +135,7 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 
 | Aantal | Onderdeel | Bestand |
 |---|---|---|
-| 2 | Pulleyhouder | [`rail_pulley_houder.stl`](../../Hardware/02_Rail/rail_pulley_houder.stl) |
+| 2 | Pulleyhouder | [`rail_pulley_houder.stl`](02_Rail/rail_pulley_houder.stl) |
 | 2 | GT2-pulley 20 tanden met lager | |
 
 1. Schroef aan de spatelkant een pulleyhouder op het uiteinde van elke rail.
@@ -149,7 +149,7 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 
 | Aantal | Onderdeel | Bestand |
 |---|---|---|
-| 2 | Eindschakelaarhouder | [`rail_eindschakelaar_houder.3mf`](../../Hardware/02_Rail/rail_eindschakelaar_houder.3mf) |
+| 2 | Eindschakelaarhouder | [`rail_eindschakelaar_houder.3mf`](02_Rail/rail_eindschakelaar_houder.3mf) |
 | 2 | Eindeloopschakelaar | |
 
 1. Beide schakelaars komen op de **linker rail**.
@@ -166,11 +166,11 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 
 | Aantal | Onderdeel | Bestand |
 |---|---|---|
-| 6 | V-wiel | [`rail_wiel_vslot_d24.3mf`](../../Hardware/02_Rail/rail_wiel_vslot_d24.3mf) |
+| 6 | V-wiel | [`rail_wiel_vslot_d24.3mf`](02_Rail/rail_wiel_vslot_d24.3mf) |
 | 6 | Kogellager 608-2RS | |
 | 6 | Bout M8×60 + moer | |
-| 2 | Riemklemplaat | [`rail_riemklem_wagen_v3.stl`](../../Hardware/02_Rail/rail_riemklem_wagen_v3.stl) |
-| 2 | Profielhouder | [`rail_lagerhouder_profiel.stl`](../../Hardware/02_Rail/rail_lagerhouder_profiel.stl) |
+| 2 | Riemklemplaat | [`rail_riemklem_wagen_v3.stl`](02_Rail/rail_riemklem_wagen_v3.stl) |
+| 2 | Profielhouder | [`rail_lagerhouder_profiel.stl`](02_Rail/rail_lagerhouder_profiel.stl) |
 
 1. Druk een 608-lager in elk wiel.
 2. Een wagentje heeft drie wielen. Klem ze met M8×60-bouten tussen de profielhouder (**binnenkant**) en de riemklemplaat (**buitenkant**). Het blok waar de staander in komt, wijst naar binnen: het zit naast de rail, niet erboven.
@@ -204,11 +204,11 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 
 | Aantal | Onderdeel | Bestand |
 |---|---|---|
-| 6 | V-wiel | [`rail_wiel_vslot_d24.3mf`](../../Hardware/02_Rail/rail_wiel_vslot_d24.3mf) |
+| 6 | V-wiel | [`rail_wiel_vslot_d24.3mf`](02_Rail/rail_wiel_vslot_d24.3mf) |
 | 8 | Kogellager 608-2RS (6 voor de wielen, 2 voor de stang) | |
 | 6 | Bout M8×60 + moer | |
-| 2 | Riemklemplaat | [`rail_riemklem_wagen_v3.stl`](../../Hardware/02_Rail/rail_riemklem_wagen_v3.stl) |
-| 2 | Lagerhouder stang | [`spatel_lagerhouder_stang_v3.stl`](../../Hardware/04_Spatel_en_flipmechanisme/spatel_lagerhouder_stang_v3.stl) |
+| 2 | Riemklemplaat | [`rail_riemklem_wagen_v3.stl`](02_Rail/rail_riemklem_wagen_v3.stl) |
+| 2 | Lagerhouder stang | [`spatel_lagerhouder_stang_v3.stl`](04_Spatel_en_flipmechanisme/spatel_lagerhouder_stang_v3.stl) |
 
 1. Bouw nog twee wagentjes, net zoals in stap 7.
 2. Gebruik aan de binnenkant nu een **lagerhouder voor de stang** in plaats van een profielhouder, ook met het blok naar binnen.
@@ -224,7 +224,7 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 | Aantal | Onderdeel | Bestand |
 |---|---|---|
 | 2 | Profiel 20×20, 250 mm | |
-| 2 | Trechter-pootklem (blauw kapje) | [`trechter_poot_klem_2x.stl`](../../Hardware/03_Trechter/trechter_poot_klem_2x.stl) |
+| 2 | Trechter-pootklem (blauw kapje) | [`trechter_poot_klem_2x.stl`](03_Trechter/trechter_poot_klem_2x.stl) |
 
 1. Steek in de profielhouder van elk trechterwagentje een staander.
 2. Zet bovenop elke staander een blauw kapje.
@@ -237,10 +237,10 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 
 | Aantal | Onderdeel | Bestand |
 |---|---|---|
-| 1 | Trechterhouder ring | [`trechter_houder_ring.stl`](../../Hardware/03_Trechter/trechter_houder_ring.stl) |
+| 1 | Trechterhouder ring | [`trechter_houder_ring.stl`](03_Trechter/trechter_houder_ring.stl) |
 | 2 | Profiel 20×20, 120 mm | |
 | 1 | Rvs-doseertrechter 1 L | |
-| 1 | Openerbak + 2 spoelschijfjes | [`trechter_opener_frame.stl`](../../Hardware/03_Trechter/trechter_opener_frame.stl) |
+| 1 | Openerbak + 2 spoelschijfjes | [`trechter_opener_frame.stl`](03_Trechter/trechter_opener_frame.stl) |
 | 1 | NEMA17-stappenmotor (motor 3) | |
 | 1 | Touw | |
 
@@ -262,7 +262,7 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 | 2 | Profiel 20×20, ± 140 mm | |
 | 1 | Profiel 20×20, 360 mm | |
 | 2 | Profiel 20×20, ± 220 mm | |
-| 4 | Hoekbeugel | [`frame_hoekbeugel_groot.3mf`](../../Hardware/01_Frame/frame_hoekbeugel_groot.3mf) |
+| 4 | Hoekbeugel | [`frame_hoekbeugel_groot.3mf`](01_Frame/frame_hoekbeugel_groot.3mf) |
 | 1 | Eindeloopschakelaar + houder | |
 
 1. Steek in elke lagerhouder van de spatelwagentjes een staander.
@@ -280,7 +280,7 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 |---|---|---|
 | 1 | Stalen staaf Ø8 mm, 380 mm | |
 | 1 | GT2-pulley 60 tanden (8 mm as) | |
-| 1 | Motorhouder stang | [`spatel_motorhouder_stang_v2.3mf`](../../Hardware/04_Spatel_en_flipmechanisme/spatel_motorhouder_stang_v2.3mf) |
+| 1 | Motorhouder stang | [`spatel_motorhouder_stang_v2.3mf`](04_Spatel_en_flipmechanisme/spatel_motorhouder_stang_v2.3mf) |
 | 1 | NEMA17-stappenmotor (motor 4) | |
 | 1 | GT2-pulley 20 tanden (5 mm as) | |
 | 1 | Gesloten GT2-riem | |
@@ -300,10 +300,10 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 
 | Aantal | Onderdeel | Bestand |
 |---|---|---|
-| 1 | Flipmechanisme (klem + behuizing) | [`spatel_flipmechanisme_v4.3mf`](../../Hardware/04_Spatel_en_flipmechanisme/spatel_flipmechanisme_v4.3mf) |
+| 1 | Flipmechanisme (klem + behuizing) | [`spatel_flipmechanisme_v4.3mf`](04_Spatel_en_flipmechanisme/spatel_flipmechanisme_v4.3mf) |
 | 1 | Servo DFRobot SER0066 | |
 | 1 | Spatel (rvs, met gaatjes) | |
-| 1 | Contragewichtplaat | [`spatel_contragewicht_plaat.stl`](../../Hardware/04_Spatel_en_flipmechanisme/spatel_contragewicht_plaat.stl) |
+| 1 | Contragewichtplaat | [`spatel_contragewicht_plaat.stl`](04_Spatel_en_flipmechanisme/spatel_contragewicht_plaat.stl) |
 | 1 | Contragewicht (zwarte balk) | |
 
 1. Klem het flipmechanisme in het midden op de stang.
@@ -320,17 +320,17 @@ Alle profielen zijn aluminium 20×20 met sleuf 6. Koop 8 stukken van 1 m en zaag
 | Aantal | Onderdeel | Bestand |
 |---|---|---|
 | 1 | Voeding Mean Well UHP-350-24 | |
-| 2 | Voedinghouder | [`voeding_houder.stl`](../../Hardware/05_Voeding/voeding_houder.stl) |
-| 1 | Voedingsbak | [`voeding_behuizing_doos.stl`](../../Hardware/05_Voeding/voeding_behuizing_doos.stl) |
-| 1 | Deksel | [`voeding_behuizing_deksel.stl`](../../Hardware/05_Voeding/voeding_behuizing_deksel.stl) |
+| 2 | Voedinghouder | [`voeding_houder.stl`](05_Voeding/voeding_houder.stl) |
+| 1 | Voedingsbak | [`voeding_behuizing_doos.stl`](05_Voeding/voeding_behuizing_doos.stl) |
+| 1 | Deksel | [`voeding_behuizing_deksel.stl`](05_Voeding/voeding_behuizing_deksel.stl) |
 | 1 | AAN/UIT-schakelaar | |
 
 1. Hang de voedingsbak onder het bovenste dwarsprofiel aan de motorkant. Het profiel valt in de haak bovenaan de bak en de lip komt tegen de buitenkant van het profiel.
 2. Zet de AAN/UIT-schakelaar in het gat vooraan in de bak.
 3. Zet de voeding recht onder de bak, op het onderste dwarsprofiel. Zet hem vast met de twee voedinghouders.
-4. Bedraad alles volgens het [elektrisch schema](../../Elektrisch%20schema/) en zet daarna het deksel op de bak.
+4. Bedraad alles volgens het [elektrisch schema](../Elektrisch%20schema/Elektrisch%20Schema.png) en zet daarna het deksel op de bak.
 
-> ⚠️ Werk nooit aan de bedrading terwijl de stekker in het stopcontact zit. Lees eerst het deel [Veiligheid](../../README.md#veiligheid) in de hoofd-README.
+> ⚠️ Werk nooit aan de bedrading terwijl de stekker in het stopcontact zit. Lees eerst het deel [Veiligheid](../README.md#veiligheid) in de hoofd-README.
 
 ---
 
@@ -361,4 +361,4 @@ Loop dit nog even na voor je de machine aanzet:
 - Draait de stang vrij rond, zonder dat de spatel ergens tegen komt?
 - Zit alle bedrading weg van de kookplaat en van de bewegende delen?
 
-Hoe de machine werkt en hoe je hem bedient, staat in de [hoofd-README](../../README.md).
+Hoe de machine werkt en hoe je hem bedient, staat in de [hoofd-README](../README.md).

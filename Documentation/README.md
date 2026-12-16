@@ -65,7 +65,7 @@ De servo draait het flipmechanisme rond, zodat de pannenkoek omgedraaid wordt.
 
 Een servo draait naar een vaste hoek en blijft daar staan. Voor omdraaien is dat precies wat we nodig hebben: je hoeft hem alleen te vertellen naar welke hoek hij moet. We kozen een digitale servo die op een hogere spanning werkt (tot 8,4 V). Daardoor heeft hij meer kracht, en die heeft hij nodig om de spatel met een pannenkoek erop rond te draaien.
 
-In de huidige versie van de code wordt de servo nog niet gebruikt.
+In de code zit de servo in `servo_motor.cpp`. Hij draait de spatel bij het omdraaien 180 graden om en daarna weer terug.
 
 [Datasheet servo](../Elektrisch%20schema/Datasheets/SERVO%20Motor%204316322.pdf) · [Gekocht bij Farnell](https://be.farnell.com/en-BE/dfrobot/ser0066/digital-servo-motor-8-4v-1-2a/dp/4457324)
 
@@ -95,7 +95,7 @@ Eigenlijk hadden we een regelbare omvormer besteld, maar die kwam te laat aan. W
 
 Deze omvormer voedt de servo.
 
-Een servo trekt soms even veel stroom tegelijk. Hing hij aan dezelfde 5 V als de ESP32, dan zou die daardoor kunnen herstarten. Met een aparte omvormer heeft de servo zijn eigen voeding. De XL4015 is regelbaar, dus we kunnen hem instellen op de spanning die de servo nodig heeft. Hij kan tot 5 A leveren en heeft een stroombegrenzing, zodat er niets kapot gaat als de servo vastloopt.
+Een servo trekt soms even veel stroom tegelijk. Hing hij aan dezelfde 5 V als de ESP32, dan zou die daardoor kunnen herstarten. Met een aparte omvormer heeft de servo zijn eigen voeding. De XL4015 is regelbaar, dus we kunnen hem instellen op de spanning die de servo nodig heeft. Wij hebben hem op 7,4 V gezet. Hij kan tot 5 A leveren en heeft een stroombegrenzing, zodat er niets kapot gaat als de servo vastloopt.
 
 [Datasheet XL4015](../Elektrisch%20schema/Datasheets/XL4015%20DC-DC%20Conv.pdf) · [Gekocht bij TinyTronics](https://www.tinytronics.nl/en/power/voltage-converters/buck-%28step-down%29-converters/dc-dc-adjustable-step-down-buck-converter-xl4015-5a-with-current-limiter)
 
